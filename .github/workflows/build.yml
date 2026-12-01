@@ -10,7 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: if [ -f projeto.zip ]; then unzip -oq projeto.zip -d . ; fi
+      - run: |
+          ls -la
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z" -d . ; done
+          ls -la
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
