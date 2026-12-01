@@ -11,8 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          ls -la
-          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z" -d . ; done
+          unzip -oq .github/workflows/projeto.zip -d .
           ls -la
       - uses: actions/setup-java@v4
         with:
